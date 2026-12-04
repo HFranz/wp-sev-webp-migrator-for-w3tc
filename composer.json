@@ -13,6 +13,31 @@
   "scripts": {
     "lint:php": "phpcs -p",
     "fix:php": "phpcbf -p",
-    "test": "phpunit"
+    "test": "phpunit",
+    "translations:download": "@php scripts/translations/download.php",
+    "translations:merge": "@php scripts/translations/merge.php",
+    "translations:upload": "@php scripts/translations/upload.php"
+  },
+  "scripts-descriptions": {
+    "translations:download": "Download translations from translate.wordpress.org into build/translations/original/",
+    "translations:merge": "Merge downloaded translations with the local POT into build/translations/merged/",
+    "translations:upload": "Validate and prepare merged translations for manual import into translate.wordpress.org"
+  },
+  "extra": {
+    "translations": {
+      "slug": "sev-webp-migrator-for-w3tc",
+      "branch": "dev",
+      "readme": true,
+      "locales": [
+        "de/default",
+        "de/formal",
+        "de-at/default",
+        "de-ch/default",
+        "de-ch/informal"
+      ],
+      "pot": "languages/sev-webp-migrator-for-w3tc.pot",
+      "work_dir": "build/translations",
+      "delay": 3
+    }
   }
 }
