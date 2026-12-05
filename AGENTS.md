@@ -89,8 +89,15 @@ Quellbilder ist standardmäßig deaktiviert und unwiderruflich.
 
 ## Weitere Dev-Workflows
 - `composer lint:php` / `composer fix:php` – PHPCS/PHPCBF (WPCS).
-- `composer make-pot` / `update-po` / `make-php` – i18n-Workflow via WP-CLI (`wp i18n ...`), Text-Domain
-  `sev-webp-migrator-for-w3tc`, Sprachdateien in `languages/`.
+- Text-Domain `sev-webp-migrator-for-w3tc`. `languages/sev-webp-migrator-for-w3tc.pot` nach Änderungen an
+  übersetzbaren Strings neu erzeugen mit
+  `wp i18n make-pot . languages/sev-webp-migrator-for-w3tc.pot --slug=sev-webp-migrator-for-w3tc --domain=sev-webp-migrator-for-w3tc --exclude=tests,vendor,build,scripts,.git,.github`
+  (`--slug` explizit, weil `make-pot` den Slug sonst aus dem Ordnernamen ableitet; im GitHub-Klon `wp-sev-…`).
+  Übersetzungen werden auf translate.wordpress.org gepflegt; zum lokalen Bearbeiten gibt es
+  `composer translations:download` / `translations:merge` / `translations:upload` (Doku in
+  [`scripts/translations/README.md`](scripts/translations/README.md), Konfiguration in `composer.json` unter
+  `extra.translations`). `scripts/translations/` wird aus `HFranz/wporg-scripts` synchronisiert und hier nicht
+  bearbeitet.
 - Keine Build-Pipeline für JS/CSS – das Plugin enthält keine Assets.
 - `uninstall.php` entfernt nur die Plugin-Option `sevwmfw3tc_delete_originals`. Bereits ersetzte Posts/Attachments
   bleiben bewusst unverändert (die Umstellung ist dauerhaft und unabhängig vom Plugin-Status).
