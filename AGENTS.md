@@ -97,7 +97,8 @@ Quellbilder ist standardmäßig deaktiviert und unwiderruflich.
   `composer translations:download` / `translations:merge` / `translations:upload` (Doku in
   [`scripts/translations/README.md`](scripts/translations/README.md), Konfiguration in `composer.json` unter
   `extra.translations`). `scripts/translations/` wird aus `HFranz/wporg-scripts` synchronisiert und hier nicht
-  bearbeitet.
+  bearbeitet. Beim Übersetzen ins Deutsche gelten die Regeln in [`TRANSLATION-de.md`](TRANSLATION-de.md)
+  (Referenzübersetzungen, Anrede je Locale, „ss“ für de-ch, Terminologie).
 - Keine Build-Pipeline für JS/CSS – das Plugin enthält keine Assets.
 - `uninstall.php` entfernt nur die Plugin-Option `sevwmfw3tc_delete_originals`. Bereits ersetzte Posts/Attachments
   bleiben bewusst unverändert (die Umstellung ist dauerhaft und unabhängig vom Plugin-Status).
